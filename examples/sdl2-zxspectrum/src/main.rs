@@ -161,6 +161,7 @@ fn main() -> Result<()> {
         (@arg melodik: --ay "Inserts Melodik AY-3-8910 device")
         (@arg fuller: --fuller "Inserts Fuller AY-3-8910 device")
         (@arg mouse: --mouse "Inserts Kempston Mouse device")
+        (@arg turbo: --turbo "Start emulator with TURBO mode on")
         (@arg FILES: ... "Sets the file(s) to load at startup")
     ).get_matches();
 
@@ -436,6 +437,10 @@ fn configure_model<U: 'static>(
             return Ok(())
         };
         spec.select_joystick(index);
+    }
+
+    if matches.is_present("turbo") {
+        spec.state.turbo = true;
     }
     Ok(())
 }
